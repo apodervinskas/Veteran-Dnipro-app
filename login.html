@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Veteran Dnipro — Login</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Veteran Dnipro — Clickable Prototype</h1>
+          <p>Static HTML • local-only demo</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Screens">
+        <a class="active" href="login.html">1) Login</a>
+<a class="" href="veteran.html">2) Veteran Dashboard</a>
+<a class="" href="manager.html">3) Case Manager</a>
+      </nav>
+    </header>
+
+    <section class="frame" role="region" aria-label="Frame 1 — Login">
+      <div class="frame-top">
+        <div class="meta">
+          <strong>Frame 1 — Login</strong>
+          <span class="pill">Public</span>
+        </div>
+        <div class="dims">1440×1024 (prototype)</div>
+      </div>
+      <div class="frame-body">
+        
+<div class="login card">
+  <h2 class="title">Ветеран Дніпра</h2>
+  <p class="subtitle">
+    Клікабельний прототип: обери роль, щоб перейти на відповідний дашборд.
+  </p>
+
+  <div class="stack">
+    <button class="btn primary" type="button" id="btn-diia">
+      Увійти через Дія
+    </button>
+
+    <div class="divider">або</div>
+
+    <button class="btn ghost" type="button" id="btn-employee">
+      Вхід для співробітника
+    </button>
+
+    <p class="muted" style="margin:10px 0 0; font-size:12px; line-height:1.5;">
+      * Ролі та “авторизація” зберігаються тільки в localStorage (для демо).
+    </p>
+  </div>
+</div>
+
+      </div>
+    </section>
+
+    <div id="toast" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+// login actions
+document.getElementById('btn-diia').addEventListener('click', () => {
+  setSession('veteran');
+  toast('Успішний вхід як ветеран (demo)');
+  setTimeout(() => { window.location.href = 'veteran.html'; }, 220);
+});
+document.getElementById('btn-employee').addEventListener('click', () => {
+  setSession('manager');
+  toast('Успішний вхід як співробітник (demo)');
+  setTimeout(() => { window.location.href = 'manager.html'; }, 220);
+});
+// if already logged in, suggest continuing
+const r = getSession();
+if(r === 'veteran') toast('Ви вже увійшли як ветеран — можна перейти на Dashboard');
+if(r === 'manager') toast('Ви вже увійшли як співробітник — можна перейти на Case Manager');
+</script>
+</body>
+</html>

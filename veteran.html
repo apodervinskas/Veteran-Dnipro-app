@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Veteran Dnipro — Veteran Dashboard</title>
+  <link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Veteran Dnipro — Clickable Prototype</h1>
+          <p>Static HTML • local-only demo</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Screens">
+        <a class="" href="login.html">1) Login</a>
+<a class="active" href="veteran.html">2) Veteran Dashboard</a>
+<a class="" href="manager.html">3) Case Manager</a>
+      </nav>
+    </header>
+
+    <section class="frame" role="region" aria-label="Frame 2 — Veteran Dashboard">
+      <div class="frame-top">
+        <div class="meta">
+          <strong>Frame 2 — Veteran Dashboard</strong>
+          <span class="pill">Veteran</span>
+        </div>
+        <div class="dims">1440×1024 (prototype)</div>
+      </div>
+      <div class="frame-body">
+        
+<div class="dash grid">
+  <div class="card">
+    <h2>Вітаємо, Олександре!</h2>
+    <p class="muted" style="margin:0; line-height:1.55;">
+      Тут відображається статус ваших звернень та отримання пільг.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="status">
+      <div style="flex:1; min-width:0;">
+        <strong style="font-size:16px;">Отримання пільги на ЖКГ</strong>
+        <div class="muted" style="margin-top:6px;">Прогрес обробки заявки: <strong>60%</strong></div>
+        <div class="progress" aria-label="Progress 60%">
+          <div class="bar"></div>
+        </div>
+      </div>
+      <div class="badge">Статус</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <button class="btn" type="button" id="btn-chat">
+      Чат з менеджером
+    </button>
+    <div style="display:grid; gap:10px; margin-top:12px;">
+      <div class="card" id="chatbox" style="display:none; background: rgba(17,22,36,.38);">
+        <div style="font-weight:700; margin-bottom:6px;">Менеджер (demo)</div>
+        <div class="muted" style="font-size:13px; line-height:1.5;">
+          Доброго дня! Я допоможу з вашою заявкою. Що саме потрібно уточнити?
+        </div>
+      </div>
+      <button class="btn ghost" type="button" id="btn-logout">Вийти</button>
+    </div>
+  </div>
+</div>
+
+      </div>
+    </section>
+
+    <div id="toast" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+protect('veteran');
+document.getElementById('btn-chat').addEventListener('click', () => {
+  const box = document.getElementById('chatbox');
+  const shown = box.style.display !== 'none';
+  box.style.display = shown ? 'none' : 'block';
+  toast(shown ? 'Чат закрито (demo)' : 'Чат відкрито (demo)');
+});
+document.getElementById('btn-logout').addEventListener('click', () => {
+  clearSession();
+  toast('Ви вийшли (demo)');
+  setTimeout(() => { window.location.href = 'login.html'; }, 200);
+});
+</script>
+</body>
+</html>
